@@ -1,4 +1,4 @@
-package org.example.cpp;
+package com.example.cpp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
