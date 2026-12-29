@@ -28,8 +28,9 @@ public class AppealController {
     @GetMapping("/appeals")
     public Result<Page<OrderAppeal>> list(@RequestParam(required = false) String status,
                                           @RequestParam(defaultValue = "0") int page,
-                                          @RequestParam(defaultValue = "10") int size) {
-        return Result.ok(service.list(status, page, size));
+                                          @RequestParam(defaultValue = "10") int size,
+                                          @RequestHeader("X-User-Id") Long userId) {
+        return Result.ok(service.list(status, page, size, userId));
     }
 
     @PutMapping("/appeals/{id}/approve")
@@ -46,12 +47,19 @@ public class AppealController {
         return Result.ok(service.reject(id, remark, adminId));
     }
 
+    @PutMapping("/appeals/{id}/cancel")
+    public Result<OrderAppeal> cancel(@PathVariable Long id,
+                                      @RequestHeader("X-User-Id") Long applicantId) {
+        return Result.ok(service.cancel(id, applicantId));
+    }
+
     @GetMapping("/orders/search")
     public Result<Page<ExpressOrder>> search(@RequestParam(required = false) String status,
                                              @RequestParam(required = false) String building,
                                              @RequestParam(defaultValue = "0") int page,
-                                             @RequestParam(defaultValue = "10") int size) {
-        return Result.ok(service.search(status, building, page, size));
+                                             @RequestParam(defaultValue = "10") int size,
+                                             @RequestHeader("X-User-Id") Long userId) {
+        return Result.ok(service.search(status, building, page, size, userId));
     }
 
     @GetMapping("/stats/user/{userId}")
