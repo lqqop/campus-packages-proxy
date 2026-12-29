@@ -7,6 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/wallet")
@@ -28,5 +29,14 @@ public class WalletController {
                                         @RequestParam(defaultValue = "0") int page,
                                         @RequestParam(defaultValue = "10") int size) {
         return Result.ok(service.logs(userId, page, size));
+    }
+
+    @PostMapping("/recharge")
+    public Result<BigDecimal> recharge(@RequestHeader("X-User-Id") Long userId,
+                                       @RequestBody Map<String, String> body) {
+        BigDecimal amount = new BigDecimal(body.get("amount"));
+        String remark = body.get("remark");
+        BigDecimal after = service.recharge(userId, amount, remark);
+        return Result.ok(after);
     }
 }
