@@ -3,9 +3,8 @@ package com.example.cpp.controller;
 import com.example.cpp.common.Result;
 import com.example.cpp.entity.ExpressOrder;
 import com.example.cpp.service.OrderFlowService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -18,8 +17,10 @@ public class OrderFlowController {
     }
 
     @GetMapping("/my-grabbed")
-    public Result<List<ExpressOrder>> myGrabbed(@RequestHeader("X-User-Id") Long courierId) {
-        return Result.ok(service.myGrabbed(courierId));
+    public Result<Page<ExpressOrder>> myGrabbed(@RequestHeader("X-User-Id") Long courierId,
+                                                @RequestParam(defaultValue = "0") int page,
+                                                @RequestParam(defaultValue = "10") int size) {
+        return Result.ok(service.myGrabbed(courierId, page, size));
     }
 
     @PutMapping("/{id}/pickup")
