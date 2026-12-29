@@ -1,5 +1,6 @@
 package com.example.cpp.entity;
 
+import com.example.cpp.common.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Data;
 import java.math.BigDecimal;
@@ -22,18 +23,24 @@ public class ExpressOrder {
     private Long courierId;
     private String status;
     private BigDecimal reward;
-    private LocalDateTime timeoutAt;
-    private String cancelledReason;
-    private Integer version = 0;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    /** 非持久化字段：姓名与联系方式，由 Service 层拼装 */
+    @Transient
+    private String publisherName;
+    @Transient
+    private String publisherPhone;
+    @Transient
+    private String courierName;
+    @Transient
+    private String courierPhone;
 
     @PrePersist
     public void prePersist() {
         createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
-        if (status == null) status = "待接单";
-        if (version == null) version = 0;
+        if (status == null) status = OrderStatus.PENDING;
     }
     @PreUpdate
     public void preUpdate() { updatedAt = LocalDateTime.now(); }

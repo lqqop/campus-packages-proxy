@@ -7,4 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderAppealRepository extends JpaRepository<OrderAppeal, Long> {
     Page<OrderAppeal> findByStatus(String status, Pageable pageable);
+    Page<OrderAppeal> findByApplicantIdOrderByIdDesc(Long applicantId, Pageable pageable);
+    long countByOrderIdAndStatus(Long orderId, String status);
 }

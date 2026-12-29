@@ -3,8 +3,8 @@ package com.example.cpp.controller;
 import com.example.cpp.common.Result;
 import com.example.cpp.entity.ExpressOrder;
 import com.example.cpp.service.OrderPublishService;
+import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -36,7 +36,9 @@ public class OrderPublishController {
     }
 
     @GetMapping("/my-published")
-    public Result<List<ExpressOrder>> myPublished(@RequestHeader("X-User-Id") Long userId) {
-        return Result.ok(service.myPublished(userId));
+    public Result<Page<ExpressOrder>> myPublished(@RequestHeader("X-User-Id") Long userId,
+                                                  @RequestParam(defaultValue = "0") int page,
+                                                  @RequestParam(defaultValue = "10") int size) {
+        return Result.ok(service.myPublished(userId, page, size));
     }
 }

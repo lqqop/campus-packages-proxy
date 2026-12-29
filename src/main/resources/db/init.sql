@@ -23,9 +23,6 @@ CREATE TABLE IF NOT EXISTS express_order (
     courier_id BIGINT NULL,
     status VARCHAR(20) NOT NULL DEFAULT '待接单',
     reward DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    timeout_at DATETIME NULL,
-    cancelled_reason VARCHAR(200),
-    version INT DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_status (status),
@@ -59,9 +56,9 @@ CREATE TABLE IF NOT EXISTS wallet_log (
     UNIQUE KEY uk_user_order_in (user_id, order_id, direction)
     );
 
-INSERT INTO sys_user(username,password,nickname,role,balance) VALUES
-                                                                  ('admin','123456','管理员','ADMIN',0),
-                                                                  ('li','123456','李涛','USER',100),
-                                                                  ('zhang','123456','张同学','USER',100),
-                                                                  ('wang','123456','王同学','USER',100)
-    ON DUPLICATE KEY UPDATE nickname=VALUES(nickname);
+INSERT INTO sys_user(username,password,nickname,phone,role,balance) VALUES
+  ('admin','123456','管理员','13800000001','ADMIN',0),
+  ('li','123456','李涛','13800000002','USER',100),
+  ('zhang','123456','张同学','13800000003','USER',100),
+  ('wang','123456','王同学','13800000004','USER',100)
+ON DUPLICATE KEY UPDATE nickname=VALUES(nickname), phone=VALUES(phone);
