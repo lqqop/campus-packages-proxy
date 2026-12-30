@@ -39,7 +39,7 @@
           </el-button>
         </el-form>
         <div class="publish-banner">
-          <img src="/express-agent-banner-2.png" alt="校园快递代取" />
+          <img src="/express-agent-banner.png" alt="校园快递代取" />
         </div>
       </div>
     </div>
