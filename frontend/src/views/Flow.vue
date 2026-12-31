@@ -68,9 +68,9 @@
 
 <script setup>
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
-import request from './request.js'
+import request from '../api/request'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import PaginationBar from './PaginationBar.vue'
+import PaginationBar from '../components/PaginationBar.vue'
 
 const rows = ref([])
 const total = ref(0)
