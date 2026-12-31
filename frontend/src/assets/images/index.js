@@ -1,4 +1,5 @@
-// 统一图片资源引用：本地 assets 目录，避免在线生成图失效
 import brandPoster from './brand-poster.png'
+import statistics from './statistics.png'
+import laicai from './laicai.gif'
 
-export { brandPoster }
+export { brandPoster, statistics, laicai }

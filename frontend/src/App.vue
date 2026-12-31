@@ -42,9 +42,17 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-size: 14px;
+  /* 撑满视口高度，让 el-main 的 flex 链路能拿到完整高度 */
+  height: 100%;
+}
+#app {
+  height: 100%;
 }
 
 /* 页面容器统一：所有业务页内容最大宽度 + 居中 + 间距 */
+.el-container {
+  height: 100%;
+}
 .el-main {
   background: transparent;
   padding: 24px;
@@ -58,6 +66,18 @@ html, body {
   padding: 24px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   margin-bottom: 16px;
+}
+
+/* 列表表格固定高度：按每页 10 条数据算（表头 40px + 10 行 × 48px + 边框） */
+.page-card .el-table {
+  height: 520px;
+}
+/* 空态提示居中占满 */
+.page-card .el-table .el-table__empty-block {
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .page-title {

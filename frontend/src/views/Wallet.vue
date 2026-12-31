@@ -2,20 +2,23 @@
   <div>
     <div class="page-card">
       <h3 class="page-title">我的钱包</h3>
-      <el-card class="balance-card">
-        <div class="balance-row">
-          <div class="balance-icon">
-            <el-icon><Wallet /></el-icon>
+      <div class="balance-area">
+        <el-card class="balance-card">
+          <div class="balance-row">
+            <div class="balance-icon">
+              <el-icon><Wallet /></el-icon>
+            </div>
+            <div>
+              <p class="balance-label">当前余额（元）</p>
+              <p class="balance-value">¥ {{ $fmtMoney(balance) }}</p>
+            </div>
+            <el-button type="primary" @click="rechargeDialog = true">
+              <el-icon style="margin-right:4px"><Plus /></el-icon>充值
+            </el-button>
           </div>
-          <div>
-            <p class="balance-label">当前余额（元）</p>
-            <p class="balance-value">¥ {{ $fmtMoney(balance) }}</p>
-          </div>
-          <el-button type="primary" @click="rechargeDialog = true">
-            <el-icon style="margin-right:4px"><Plus /></el-icon>充值
-          </el-button>
-        </div>
-      </el-card>
+        </el-card>
+        <img :src="laicai" alt="来财" class="balance-gif" />
+      </div>
     </div>
     <div class="page-card">
       <h4 style="margin:0 0 12px">流水明细</h4>
@@ -53,6 +56,7 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import request from '../api/request'
 import { ElMessage } from 'element-plus'
 import PaginationBar from '../components/PaginationBar.vue'
+import { laicai } from '../assets/images'
 
 const balance = ref(0)
 const rows = ref([])
@@ -110,8 +114,19 @@ onUnmounted(() => clearInterval(pollTimer))
 </script>
 
 <style scoped>
+/* 余额卡片 + 右侧动图：横向并排，渐变背景填充中间空白 */
+.balance-area {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #f0f7ff 0%, #f5f7fa 50%, #f0f9ff 100%);
+  border: 1px solid var(--c-border);
+}
 .balance-card {
   max-width: 480px;
+  overflow: hidden;
 }
 .balance-row {
   display: flex;
@@ -141,6 +156,13 @@ onUnmounted(() => clearInterval(pollTimer))
   color: var(--c-text);
 }
 .balance-row .el-button {
+  margin-left: auto;
+}
+.balance-gif {
+  width: 160px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
   margin-left: auto;
 }
 </style>
