@@ -24,7 +24,6 @@
       <p class="auth-footer">
         没有账号？<router-link to="/register">去注册</router-link>
       </p>
-      <p class="auth-tip">测试账号：admin/123456（管理员），li/123456，zhang/123456</p>
     </div>
   </div>
 </template>
@@ -37,7 +36,7 @@ import { ElMessage } from 'element-plus'
 import { brandPoster } from '../assets/images'
 
 const router = useRouter()
-const form = reactive({ username: 'li', password: '123456' })
+const form = reactive({ username: '', password: '' })
 
 const login = async () => {
   const data = await request.post('/auth/login', form)
@@ -89,11 +88,5 @@ const login = async () => {
   text-align: center;
   color: var(--c-text-secondary);
   font-size: 14px;
-}
-.auth-tip {
-  margin: 16px 0 0;
-  text-align: center;
-  color: var(--c-text-muted);
-  font-size: 12px;
 }
 </style>
