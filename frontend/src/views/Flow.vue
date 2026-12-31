@@ -28,7 +28,7 @@
             <el-button v-if="row.status===$ORDER_STATUS.ACCEPTED" size="small" @click="action(row.id,'pickup')">
               <el-icon style="margin-right:2px"><Box /></el-icon>已取件
             </el-button>
-            <el-button v-if="row.status===$ORDER_STATUS.ACCEPTED" size="small" type="warning" @click="openAppeal">
+            <el-button v-if="row.status===$ORDER_STATUS.ACCEPTED" size="small" type="warning" @click="openAppeal(row)">
               <el-icon style="margin-right:2px"><ChatDotRound /></el-icon>申诉
             </el-button>
             <el-button v-if="row.status===$ORDER_STATUS.PICKED" size="small" @click="action(row.id,'deliver')">
@@ -43,8 +43,8 @@
 
     <el-dialog v-model="appealDialog" title="申诉取消订单" width="420px">
       <el-form :model="appealForm" label-width="80px">
-        <el-form-item label="订单ID">
-          <el-input v-model="appealForm.orderId" disabled />
+        <el-form-item label="订单号">
+          <el-input v-model="appealForm.orderNo" disabled />
         </el-form-item>
         <el-form-item label="类型">
           <el-select v-model="appealForm.appealType" style="width:100%">
@@ -68,16 +68,16 @@
 
 <script setup>
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
-import request from '../api/request'
+import request from './request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import PaginationBar from '../components/PaginationBar.vue'
+import PaginationBar from './PaginationBar.vue'
 
 const rows = ref([])
 const total = ref(0)
 const size = 10
 const page = ref(0)
 const appealDialog = ref(false)
-const appealForm = reactive({ orderId: null, appealType: '接错单了', reason: '' })
+const appealForm = reactive({ orderId: null, orderNo: '', appealType: '接错单了', reason: '' })
 // orderId -> 待审核申诉对象
 const pendingAppealMap = ref({})
 
@@ -100,6 +100,7 @@ const action = async (id, type) => {
 }
 const openAppeal = (row) => {
   appealForm.orderId = row.id
+  appealForm.orderNo = row.orderNo
   appealForm.appealType = '接错单了'
   appealForm.reason = ''
   appealDialog.value = true
